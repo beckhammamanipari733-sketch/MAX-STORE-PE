@@ -1,0 +1,1 @@
+let previo=null;async function actualizar(){try{const r=await fetch('/pedidos/pendientes',{cache:'no-store'});if(!r.ok)return;const n=await r.json();document.querySelector('#pendientesWeb').textContent=n+' pendientes';if(previo!==null&&n!==previo)location.reload();previo=n;}catch(e){}}actualizar();setInterval(actualizar,10000);

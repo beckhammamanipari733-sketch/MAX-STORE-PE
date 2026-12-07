@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(${titulo})}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside th:replace="~{fragments/sidebar :: sidebar}">
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         aria-hidden="true">
+    </div>
+
+    <div class="app-main">
+
+        <header th:replace="~{fragments/navbar :: navbar}">
+        </header>
+
+        <main class="page-content">
+
+            <section class="page-header">
+
+                <div>
+
+                    <h1 th:text="${modoEdicion
+                        ? 'Editar categoría'
+                        : 'Nueva categoría'}">
+                    </h1>
+
+                    <p th:text="${modoEdicion
+                        ? 'Modifica los datos de la categoría.'
+                        : 'Registra una nueva categoría de productos.'}">
+                    </p>
+
+                </div>
+
+                <a th:href="@{/categorias}"
+                   class="btn btn-secondary">
+
+                    Volver al listado
+
+                </a>
+
+            </section>
+
+            <div class="alert alert-danger"
+                 role="alert"
+                 th:if="${mensajeError}"
+                 th:text="${mensajeError}">
+            </div>
+
+            <div class="category-form-layout">
+
+                <section class="card">
+
+                    <div class="card-header">
+
+                        <h2>Información de la categoría</h2>
+
+                    </div>
+
+                    <form method="post"
+                          th:object="${categoria}"
+                          th:action="${modoEdicion}
+                          ? @{/categorias/actualizar/{id}(id=${idCategoria})}
+                          : @{/categorias/guardar}"
+                          id="categoriaForm">
+
+                        <div class="card-body">
+
+                            <div class="form-group">
+
+                                <label for="nombre"
+                                       class="form-label">
+
+                                    Nombre de la categoría
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input type="text"
+                                       id="nombre"
+                                       th:field="*{nombre}"
+                                       class="form-control"
+                                       placeholder="Ejemplo: Ropa"
+                                       maxlength="100"
+                                       required
+                                       autofocus>
+
+                                <div class="category-field-footer">
+
+                                    <small class="form-help">
+                                        El nombre debe ser único.
+                                    </small>
+
+                                    <small id="contadorNombre">
+                                        0/100
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="descripcion"
+                                       class="form-label">
+
+                                    Descripción
+
+                                </label>
+
+                                <textarea id="descripcion"
+                                          th:field="*{descripcion}"
+                                          class="form-control"
+                                          placeholder="Describe brevemente la categoría..."
+                                          maxlength="255"
+                                          rows="5">
+                                </textarea>
+
+                                <div class="category-field-footer">
+
+                                    <small class="form-help">
+                                        Campo opcional.
+                                    </small>
+
+                                    <small id="contadorDescripcion">
+                                        0/255
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <p class="form-help">
+
+                                Los campos marcados con
+                                <span class="required">*</span>
+                                son obligatorios.
+
+                            </p>
+
+                        </div>
+
+                        <div class="card-footer">
+
+                            <div class="actions category-form-actions">
+
+                                <a th:href="@{/categorias}"
+                                   class="btn btn-secondary">
+
+                                    Cancelar
+
+                                </a>
+
+                                <button type="submit"
+                                        id="guardarCategoria"
+                                        class="btn btn-primary"
+                                        th:text="${modoEdicion
+                                        ? 'Guardar cambios'
+                                        : 'Registrar categoría'}">
+
+                                    Guardar
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <aside class="card category-help">
+
+                    <div class="card-header">
+
+                        <h2>Información importante</h2>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="category-help-item">
+
+                            <strong>Nombres únicos</strong>
+
+                            <p>
+                                No se pueden registrar dos categorías
+                                con el mismo nombre.
+                            </p>
+
+                        </div>
+
+                        <div class="category-help-item">
+
+                            <strong>Organización de productos</strong>
+
+                            <p>
+                                Las categorías permiten clasificar
+                                los productos y facilitar su búsqueda.
+                            </p>
+
+                        </div>
+
+                        <div class="category-help-item">
+
+                            <strong>Estado de la categoría</strong>
+
+                            <p>
+                                Las nuevas categorías se registran
+                                como activas automáticamente.
+                            </p>
+
+                        </div>
+
+                        <div class="category-help-item">
+
+                            <strong>Conservación de información</strong>
+
+                            <p>
+                                Las categorías pueden desactivarse
+                                sin eliminar sus registros.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{fragments/footer :: footer}">
+        </footer>
+
+    </div>
+
+</div>
+
+<script th:src="@{/js/categorias.js}" defer></script>
+
+</body>
+
+</html>

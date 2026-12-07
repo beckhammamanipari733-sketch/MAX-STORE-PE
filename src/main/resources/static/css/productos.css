@@ -1,0 +1,530 @@
+
+/* =========================================
+   MAX-STORE PE
+   MODULO DE PRODUCTOS
+   ========================================= */
+
+/* INDICADORES */
+
+.product-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 24px;
+}
+
+.product-list-card {
+    min-width: 0;
+}
+
+.product-list-card .card-header h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+/* FILTROS */
+
+.product-filters {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 0.8fr auto;
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.product-filters .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.product-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* TABLA DE PRODUCTOS */
+
+.product-table {
+    min-width: 900px;
+}
+
+.product-table th {
+    white-space: nowrap;
+}
+
+.product-table td {
+    vertical-align: middle;
+}
+
+.product-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+}
+
+.product-thumbnail {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--muted);
+}
+
+.product-thumbnail svg {
+    width: 23px;
+    height: 23px;
+}
+
+.product-identity-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.product-identity-text strong {
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.product-identity-text small {
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.product-price {
+    color: var(--success);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.product-stock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.product-stock strong {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-actions form {
+    margin: 0;
+}
+
+.product-actions .btn {
+    white-space: nowrap;
+}
+
+/* ESTADO VACIO */
+
+.product-empty-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 117, 24, 0.1);
+    border: 1px solid rgba(255, 180, 92, 0.2);
+    border-radius: 20px;
+    color: var(--accent);
+}
+
+.product-empty-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+/* PAGINACION */
+
+.product-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.pagination-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.pagination-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--background);
+    text-decoration: none;
+    font-size: 13px;
+    transition: background var(--transition);
+}
+
+.pagination-button:hover {
+    background: var(--surface-hover);
+}
+
+.pagination-button.current {
+    color: #ffffff;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* FORMULARIO */
+
+.product-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(250px, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.product-form-layout > .card {
+    min-width: 0;
+}
+
+.product-form-layout .card-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.product-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.product-section-heading:first-child {
+    margin-top: 0;
+}
+
+.section-number {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255, 117, 24, 0.15);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.product-section-heading h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.product-section-heading p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.product-form-layout .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.product-form-layout textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.field-counter {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 7px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.field-counter span:last-child {
+    white-space: nowrap;
+}
+
+/* CAMPOS MONETARIOS */
+
+.money-input {
+    position: relative;
+}
+
+.money-input > span {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.money-input .form-control {
+    padding-left: 42px;
+}
+
+/* CALCULO DE GANANCIA */
+
+.profit-preview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 6px 0 18px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
+}
+
+.profit-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.profit-item small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profit-item strong {
+    color: var(--success);
+    font-size: 23px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.profit-item:last-child strong {
+    color: var(--accent);
+}
+
+.profit-item strong.negative-value {
+    color: var(--danger);
+}
+
+/* STOCK DE SOLO LECTURA */
+
+.product-form-layout input[readonly] {
+    background: var(--background);
+    color: var(--muted);
+    cursor: default;
+}
+
+/* IMAGEN */
+
+.image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 30px 20px;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.4);
+    text-align: center;
+}
+
+.image-placeholder svg {
+    width: 42px;
+    height: 42px;
+    color: var(--muted);
+}
+
+.image-placeholder strong {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.image-placeholder p {
+    max-width: 350px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* BOTONES DEL FORMULARIO */
+
+.product-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+/* PANEL DE AYUDA */
+
+.product-help .card-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.product-help-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.product-help-item:first-child {
+    padding-top: 0;
+}
+
+.product-help-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.help-number {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 117, 24, 0.15);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.product-help-item strong {
+    font-size: 13px;
+    color: var(--text);
+}
+
+.product-help-item p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* ACCESIBILIDAD */
+
+[hidden] {
+    display: none !important;
+}
+
+.pagination-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1400px) {
+
+    .product-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1200px) {
+
+    .product-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-form-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .product-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .product-form-layout {
+        gap: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .product-stats,
+    .product-filters,
+    .product-form-layout .form-grid,
+    .profit-preview {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .product-filter-actions {
+        flex-wrap: wrap;
+    }
+
+    .product-filter-actions .btn {
+        flex: 1;
+    }
+
+    .product-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .product-form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .profit-item strong {
+        font-size: 21px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pagination-button {
+        transition: none;
+    }
+
+}

@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<aside th:fragment="sidebar"
+       class="sidebar"
+       id="sidebar">
+
+    <!-- MARCA DEL SISTEMA -->
+
+    <a th:href="@{/}" class="sidebar-brand">
+
+        <div class="brand-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 aria-hidden="true">
+
+                <path d="M6 3h12l3 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7l3-4z"/>
+
+                <path d="M3 7h18"/>
+
+                <path d="M16 11a4 4 0 0 1-8 0"/>
+
+            </svg>
+
+        </div>
+
+        <div class="brand-text">
+
+            <strong>MAX-STORE <span>PE</span></strong>
+
+            <small>Gestión comercial</small>
+
+        </div>
+
+    </a>
+
+    <!-- MENU PRINCIPAL -->
+
+    <nav class="sidebar-nav"
+         aria-label="Menú principal">
+
+        <p class="menu-title">GENERAL</p>
+
+        <!-- DASHBOARD -->
+
+        <a th:href="@{/}"
+           class="nav-link"
+           th:classappend="${modulo == 'dashboard' ? 'active' : ''}">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+
+            </svg>
+
+            <span>Dashboard</span>
+
+        </a>
+
+        <p class="menu-title">GESTIÓN COMERCIAL</p>
+
+        <!-- PRODUCTOS -->
+
+        <a th:href="@{/productos}"
+           class="nav-link"
+           th:classappend="${modulo == 'productos' ? 'active' : ''}" th:if="${@permisos.permite('PRODUCTOS')}">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                <path d="m12 3 9 5-9 5-9-5 9-5z"/>
+
+                <path d="M3 8v8l9 5 9-5V8"/>
+
+                <path d="M12 13v8"/>
+
+            </svg>
+
+            <span>Productos</span>
+
+        </a>
+
+        <!-- CATEGORIAS -->
+
+        <a th:href="@{/categorias}"
+           th:if="${rol == 'ADMINISTRADOR'}"
+           class="nav-link"
+           th:classappend="${modulo == 'categorias' ? 'active' : ''}">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                <path d="m12 3 10 5-10 5L2 8l10-5z"/>
+
+                <path d="m2 12 10 5 10-5"/>
+
+                <path d="m2 16 10 5 10-5"/>
+
+            </svg>
+
+            <span>Categorías</span>
+
+        </a>
+
+        <!-- INVENTARIO -->
+
+        <a th:href="@{/inventario}" class="nav-link" th:classappend="${modulo == 'inventario' ? 'active' : ''}" th:if="${@permisos.permite('INVENTARIO')}">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+
+                <path d="M3 10h18"/>
+
+                <path d="M9 14h6"/>
+
+            </svg>
+
+            <span>Inventario</span>
+
+        </a>
+
+        <a th:href="@{/cotizaciones}" class="nav-link" th:if="${@permisos.permite('COTIZACIONES')}"><span>Cotizaciones</span></a>
+        <a th:href="@{/ventas/nueva}" class="nav-link" th:if="${@permisos.permite('VENTAS')}"><span>POS rápido</span></a>
+        <a th:href="@{/caja}" class="nav-link" th:classappend="${modulo == 'caja' ? 'active' : ''}" th:if="${@permisos.permite('CAJA')}"><span>Caja</span></a>
+        <a th:href="@{/compras}" class="nav-link" th:classappend="${modulo == 'compras' ? 'active' : ''}" th:if="${@permisos.permite('COMPRAS')}"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3h8v2M3 10h18"/></svg><span>Proveedores y compras</span></a>
+        <!-- VENTAS -->
+
+        <a th:href="@{/ventas}" class="nav-link" th:classappend="${modulo == 'ventas' ? 'active' : ''}" th:if="${@permisos.permite('VENTAS')}">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                <circle cx="9" cy="21" r="1"/>
+
+                <circle cx="20" cy="21" r="1"/>
+
+                <path d="M2 3h3l3 13h12l2-9H6"/>
+
+            </svg>
+
+            <span>Ventas</span>
+
+        </a>
+
+        <!-- CLIENTES -->
+
+        <a th:href="@{/clientes}" class="nav-link" th:classappend="${modulo == 'clientes' ? 'active' : ''}" th:if="${@permisos.permite('CLIENTES')}">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                <circle cx="9" cy="7" r="4"/>
+
+                <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+
+                <path d="M16 3a4 4 0 0 1 0 8"/>
+
+                <path d="M18 14a6 6 0 0 1 4 6v1"/>
+
+            </svg>
+
+            <span>Clientes</span>
+
+        </a>
+
+        <!-- PEDIDOS -->
+
+        <a class="nav-link" th:href="@{/pedidos}" th:classappend="${modulo == 'pedidos'} ? 'active'" th:if="${@permisos.permite('PEDIDOS')}">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                <rect x="5" y="4" width="14" height="17" rx="2"/>
+
+                <rect x="9" y="2" width="6" height="4" rx="1"/>
+
+                <path d="M9 11h6"/>
+
+                <path d="M9 15h6"/>
+
+            </svg>
+
+            <span>Pedidos</span>
+
+        </a>
+
+        <!-- ADMINISTRACION -->
+
+        <div th:if="${rol == 'ADMINISTRADOR'}">
+
+            <p class="menu-title">ADMINISTRACIÓN</p>
+
+            <a class="nav-link" th:href="@{/finanzas}" th:classappend="${modulo == 'finanzas' ? 'active' : ''}"><svg viewBox="0 0 24 24"><path d="M3 18l6-6 4 4 8-10M15 6h6v6"/></svg><span>Ganancias y gastos</span></a>
+            <a class="nav-link" th:href="@{/admin/inteligencia}" th:classappend="${modulo == 'inteligencia' ? 'active' : ''}"><svg viewBox="0 0 24 24"><path d="M3 20V4M3 20h18M7 15l5-5 4 3 5-8"/></svg><span>Inteligencia comercial</span></a><!-- REPORTES -->
+
+            <a class="nav-link" th:href="@{/reportes}">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <path d="M3 3v18h18"/>
+
+                    <path d="M8 16v-5"/>
+
+                    <path d="M13 16V7"/>
+
+                    <path d="M18 16V4"/>
+
+                </svg>
+
+                <span>Reportes</span>
+
+            </a>
+
+            <!-- USUARIOS -->
+
+            <a class="nav-link" th:href="@{/admin/negocio}"><span>Configuración del negocio</span></a><a class="nav-link" th:href="@{/roles}"><span>Roles y permisos</span></a><a class="nav-link" th:href="@{/usuarios}">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <circle cx="12" cy="7" r="4"/>
+
+                    <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+                </svg>
+
+                <span>Usuarios</span>
+
+            </a>
+
+            <!-- AUDITORIA -->
+
+            <a class="nav-link" th:href="@{/auditoria}">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+
+                    <path d="m9 12 2 2 4-4"/>
+
+                </svg>
+
+                <span>Auditoría</span>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- CERRAR SESION -->
+
+    <div class="sidebar-bottom">
+
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit"
+                    class="nav-link logout-link">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <path d="M10 17l5-5-5-5"/>
+
+                    <path d="M15 12H3"/>
+
+                    <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/>
+
+                </svg>
+
+                <span>Cerrar sesión</span>
+
+            </button>
+
+        </form>
+
+        <small class="system-version">
+            MAX-STORE PE v1.0
+        </small>
+
+    </div>
+
+</aside>
+
+</body>
+
+</html>

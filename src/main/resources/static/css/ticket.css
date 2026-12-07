@@ -1,0 +1,1 @@
+@media print { body * {visibility:hidden!important;} #ticket,#ticket * {visibility:visible!important;color:#000!important;background:#fff!important;} #ticket {position:absolute;left:0;top:0;width:72mm;padding:2mm;font-size:10px;border:0;} #ticket .table {min-width:0;width:100%;font-size:9px;} #ticket td,#ticket th {padding:2px;} }

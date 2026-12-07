@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(${titulo})}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- MENU LATERAL -->
+
+    <aside th:replace="~{fragments/sidebar :: sidebar}">
+    </aside>
+
+    <!-- FONDO DEL MENU MOVIL -->
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         aria-hidden="true">
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <div class="app-main">
+
+        <!-- BARRA SUPERIOR -->
+
+        <header th:replace="~{fragments/navbar :: navbar}">
+        </header>
+
+        <main class="page-content">
+
+            <!-- BIENVENIDA -->
+
+            <section class="dashboard-welcome">
+
+                <div>
+
+                    <h1>
+                        Bienvenido,
+                        <span class="username"
+                              th:text="${username}">
+                            Usuario
+                        </span>
+                    </h1>
+
+                    <p>
+                        Resumen general de las operaciones
+                        de MAX-STORE PE.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="refreshDashboard">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M20 11a8 8 0 1 0-2 6"/>
+                        <path d="M20 4v7h-7"/>
+
+                    </svg>
+
+                    <span class="refresh-text">
+                        Actualizar
+                    </span>
+
+                </button>
+
+            </section>
+
+            <!-- INDICADORES PRINCIPALES -->
+
+            <section class="stats-grid"
+                     aria-label="Indicadores comerciales">
+
+                <!-- INGRESOS DE HOY -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon stat-blue">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect x="3" y="5"
+                                      width="18" height="15"
+                                      rx="2"/>
+
+                                <path d="M3 9h18"/>
+
+                                <path d="M15 14h3"/>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="badge badge-info">
+                            Hoy
+                        </span>
+
+                    </div>
+
+                    <span class="stat-label">
+                        Ingresos de hoy
+                    </span>
+
+                    <strong class="stat-value"
+                            th:text="${'S/ ' +
+                            #numbers.formatDecimal(
+                                resumen['ingresosHoy'],
+                                1, 'COMMA', 2, 'POINT'
+                            )}">
+
+                        S/ 0.00
+
+                    </strong>
+
+                    <small class="stat-description">
+                        Total de ventas registradas hoy
+                    </small>
+
+                </article>
+
+                <!-- PRODUCTOS ACTIVOS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon stat-green">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path d="m12 3 9 5-9 5-9-5z"/>
+                                <path d="M3 8v9l9 5 9-5V8"/>
+                                <path d="M12 13v9"/>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="badge badge-success">
+                            Activos
+                        </span>
+
+                    </div>
+
+                    <span class="stat-label">
+                        Productos activos
+                    </span>
+
+                    <strong class="stat-value"
+                            th:text="${resumen['productosActivos']}">
+
+                        0
+
+                    </strong>
+
+                    <small class="stat-description">
+                        Productos habilitados en el sistema
+                    </small>
+
+                </article>
+
+                <!-- CLIENTES ACTIVOS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon stat-purple">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="9" cy="7" r="4"/>
+
+                                <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+
+                                <path d="M17 4a4 4 0 0 1 0 8"/>
+
+                                <path d="M22 21v-3a6 6 0 0 0-4-6"/>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="badge badge-purple">
+                            Activos
+                        </span>
+
+                    </div>
+
+                    <span class="stat-label">
+                        Clientes activos
+                    </span>
+
+                    <strong class="stat-value"
+                            th:text="${resumen['clientesActivos']}">
+
+                        0
+
+                    </strong>
+
+                    <small class="stat-description">
+                        Clientes habilitados
+                    </small>
+
+                </article>
+
+                <!-- PEDIDOS PENDIENTES -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon stat-orange">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect x="5" y="4"
+                                      width="14" height="18"
+                                      rx="2"/>
+
+                                <rect x="9" y="2"
+                                      width="6" height="4"
+                                      rx="1"/>
+
+                                <path d="M9 11h6M9 15h6M9 19h4"/>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="badge badge-warning">
+                            Pendientes
+                        </span>
+
+                    </div>
+
+                    <span class="stat-label">
+                        Pedidos pendientes
+                    </span>
+
+                    <strong class="stat-value"
+                            th:text="${resumen['pedidosPendientes']}">
+
+                        0
+
+                    </strong>
+
+                    <small class="stat-description">
+                        Pedidos pendientes de confirmación
+                    </small>
+
+                </article>
+
+            </section>
+
+            <!-- RESUMEN COMERCIAL -->
+
+            <section class="dashboard-grid">
+
+                <!-- GRAFICO DE VENTAS -->
+
+                <article class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div class="panel-title">
+
+                            <svg viewBox="0 0 24 24"
+                                 class="text-primary">
+
+                                <path d="M3 3v18h18"/>
+
+                                <path d="m7 15 4-4 4 3 5-7"/>
+
+                            </svg>
+
+                            <h2>Comportamiento de ventas</h2>
+
+                        </div>
+
+                        <span class="badge badge-secondary">
+                            Últimos 7 días
+                        </span>
+
+                    </div>
+
+                    <div class="panel-body">
+
+                        <div><div th:each="d:${dias}" style="margin:10px 0"><span th:text="${d.fecha+' | S/ '+d.total}"></span><div style="background:#363638;height:12px;border-radius:5px"><div th:style="${'background:#ffb45c;height:12px;border-radius:5px;width:'+d.porcentaje+'%'}"></div></div></div></div>
+
+                    </div>
+
+                </article>
+
+                <!-- RESUMEN DE OPERACIONES -->
+
+                <article class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div class="panel-title">
+
+                            <svg viewBox="0 0 24 24"
+                                 class="text-primary">
+
+                                <rect x="3" y="3"
+                                      width="18" height="18"
+                                      rx="3"/>
+
+                                <path d="M7 12h10M7 8h10M7 16h6"/>
+
+                            </svg>
+
+                            <h2>Resumen comercial</h2>
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel-body">
+
+                        <div class="summary-list">
+
+                            <div class="summary-item">
+
+                                <span>Ventas de hoy</span>
+
+                                <strong
+                                        th:text="${resumen['ventasHoy']}">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="summary-item">
+
+                                <span>Productos activos</span>
+
+                                <strong
+                                        th:text="${resumen['productosActivos']}">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="summary-item">
+
+                                <span>Clientes activos</span>
+
+                                <strong
+                                        th:text="${resumen['clientesActivos']}">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="summary-item">
+
+                                <span>Pedidos pendientes</span>
+
+                                <strong class="text-warning"
+                                        th:text="${resumen['pedidosPendientes']}">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="summary-item">
+
+                                <span>Productos con stock bajo</span>
+
+                                <strong class="text-danger"
+                                        th:text="${resumen['productosStockBajo']}">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- ALERTAS DE INVENTARIO -->
+
+            <section class="dashboard-panel mb-4">
+
+                <div class="panel-header">
+
+                    <div class="panel-title">
+
+                        <svg viewBox="0 0 24 24"
+                             class="text-warning">
+
+                            <path d="m12 3 10 18H2L12 3z"/>
+
+                            <path d="M12 9v4M12 17h.01"/>
+
+                        </svg>
+
+                        <h2>Alertas de inventario</h2>
+
+                    </div>
+
+                    <span class="badge badge-warning"
+                          th:text="${resumen['productosStockBajo']}">
+
+                        0
+
+                    </span>
+
+                </div>
+
+                <div class="panel-body">
+
+                    <!-- SIN ALERTAS -->
+
+                    <div class="alert alert-success"
+                         th:if="${resumen['productosStockBajo'] == 0}">
+
+                        <strong>Sin alertas de stock.</strong>
+
+                        No hay productos activos con stock
+                        igual o inferior al mínimo establecido.
+
+                    </div>
+
+                    <!-- CON ALERTAS -->
+
+                    <div class="inventory-alert"
+                         th:if="${resumen['productosStockBajo'] > 0}">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path d="m12 3 10 18H2L12 3z"/>
+
+                            <path d="M12 9v4M12 17h.01"/>
+
+                        </svg>
+
+                        <div>
+
+                            <strong>
+
+                                Atención: existen
+
+                                <span th:text="${resumen['productosStockBajo']}">
+                                    0
+                                </span>
+
+                                productos con stock bajo.
+
+                            </strong>
+
+                            <p>
+                                Revisa el inventario y planifica
+                                la reposición de productos.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ACCESOS RAPIDOS -->
+
+            <section class="dashboard-panel mb-4">
+
+                <div class="panel-header">
+
+                    <div class="panel-title">
+
+                        <svg viewBox="0 0 24 24"
+                             class="text-primary">
+
+                            <path d="m13 2-9 12h7l-1 8
+                                     10-12h-7l1-8z"/>
+
+                        </svg>
+
+                        <h2>Accesos rápidos</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="quick-actions">
+
+                        <!-- NUEVA VENTA -->
+
+                        <a class="quick-action" th:href="@{/ventas/nueva}" th:if="${@permisos.permite('VENTAS')}">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="9" cy="21" r="1"/>
+                                <circle cx="19" cy="21" r="1"/>
+                                <path d="M2 3h3l3 14h11l3-10H6"/>
+
+                            </svg>
+
+                            <div>
+
+                                <strong>Nueva venta</strong>
+
+                                <small>Registrar una operación</small>
+
+                            </div>
+
+                        </a>
+
+                        <!-- NUEVO PRODUCTO -->
+
+                        <a class="quick-action" th:href="@{/productos/nuevo}" th:if="${@permisos.permite('GESTION_PRODUCTOS')}">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect x="3" y="3"
+                                      width="18" height="18"
+                                      rx="3"/>
+
+                                <path d="M12 7v10M7 12h10"/>
+
+                            </svg>
+
+                            <div>
+
+                                <strong>Nuevo producto</strong>
+
+                                <small>Agregar al inventario</small>
+
+                            </div>
+
+                        </a>
+
+                        <!-- NUEVO PEDIDO -->
+
+                        <a class="quick-action" th:href="@{/pedidos/nuevo}" th:if="${@permisos.permite('PEDIDOS')}">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect x="5" y="4"
+                                      width="14" height="18"
+                                      rx="2"/>
+
+                                <path d="M9 11h6M9 15h6"/>
+
+                            </svg>
+
+                            <div>
+
+                                <strong>Nuevo pedido</strong>
+
+                                <small>Registrar pedido de WhatsApp</small>
+
+                            </div>
+
+                        </a>
+
+                        <!-- NUEVO CLIENTE -->
+
+                        <a class="quick-action" th:href="@{/clientes/nuevo}" th:if="${@permisos.permite('CLIENTES')}">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="9" cy="7" r="4"/>
+
+                                <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+
+                                <path d="M19 8v6M16 11h6"/>
+
+                            </svg>
+
+                            <div>
+
+                                <strong>Nuevo cliente</strong>
+
+                                <small>Registrar cliente</small>
+
+                            </div>
+
+                        </a>
+
+                        <!-- INVENTARIO -->
+
+                        <a class="quick-action" th:href="@{/inventario}" th:if="${@permisos.permite('INVENTARIO')}">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path d="M3 21V8l9-5 9 5v13"/>
+
+                                <rect x="7" y="12"
+                                      width="10" height="9"/>
+
+                            </svg>
+
+                            <div>
+
+                                <strong>Consultar inventario</strong>
+
+                                <small>Ver existencias</small>
+
+                            </div>
+
+                        </a>
+
+                        <!-- REPORTES -->
+
+                        <a class="quick-action" th:href="@{/reportes}" th:if="${@permisos.permite('ADMIN_ONLY')}">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path d="M3 3v18h18"/>
+
+                                <path d="M8 16v-5M13 16V7M18 16V4"/>
+
+                            </svg>
+
+                            <div>
+
+                                <strong>Reportes</strong>
+
+                                <small>Consultar resultados</small>
+
+                            </div>
+
+                        </a>
+
+                    
+<a class="quick-action" th:href="@{/caja}" th:if="${@permisos.permite('CAJA')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg><div><strong>Caja</strong><small>Apertura y cierre de turno</small></div></a>
+
+<a class="quick-action" th:href="@{/admin/inteligencia}" th:if="${@permisos.permite('ADMIN_ONLY')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l5-5 4 3 5-8"/></svg><div><strong>Inteligencia comercial</strong><small>Demanda y reposición</small></div></a>
+
+<a class="quick-action" th:href="@{/catalogo}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-6h14l2 6v3H3zM5 12v9h14v-9M9 21v-6h6v6"/></svg><div><strong>Catálogo web</strong><small>Ver tienda pública</small></div></a>
+</div>
+
+                </div>
+
+            </section>
+
+            <!-- ULTIMA CARGA -->
+
+            <p class="text-muted text-right">
+
+                Página cargada:
+
+                <span id="lastUpdate"></span>
+
+            </p>
+
+        </main>
+
+        <!-- PIE DE PAGINA -->
+
+        <footer th:replace="~{fragments/footer :: footer}">
+        </footer>
+
+    </div>
+
+</div>
+
+<script th:src="@{/js/dashboard.js}" defer></script>
+
+</body>
+
+</html>

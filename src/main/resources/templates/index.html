@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Inicio | MAX-STORE PE</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand">
+
+        <h1>MAX-STORE <span>PE</span></h1>
+
+        <p>Sistema integral de gestión comercial</p>
+
+    </div>
+
+    <div class="user-section">
+
+        <div class="user-info">
+
+            <span class="user-label"
+                  th:text="${rol}">
+                ROL
+            </span>
+
+            <strong th:text="${username}">
+                Usuario
+            </strong>
+
+        </div>
+
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit" class="btn-logout">
+
+                <svg width="20" height="20"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M14 3h5a2 2 0 0 1 2 2
+                             v14a2 2 0 0 1-2 2h-5"/>
+
+                </svg>
+
+                Cerrar sesión
+
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
+<main class="main-content">
+
+    <section class="welcome-card">
+
+        <div class="welcome-icon">
+
+            <svg width="48" height="48"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m8 12 3 3 5-6"/>
+
+            </svg>
+
+        </div>
+
+        <h2>
+            Bienvenido,
+            <span th:text="${username}">
+                Usuario
+            </span>
+        </h2>
+
+        <p>
+            Has iniciado sesión correctamente
+            en MAX-STORE PE.
+        </p>
+
+        <p th:if="${rol == 'ADMINISTRADOR'}">
+
+            Tienes acceso a las funciones
+            administrativas del sistema.
+
+        </p>
+
+        <p th:if="${rol == 'VENDEDOR'}">
+
+            Tienes acceso a las operaciones
+            comerciales autorizadas.
+
+        </p>
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            <span th:text="${rol}">ROL</span>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    © 2026 MAX-STORE PE |
+    Sistema de gestión comercial
+
+</footer>
+
+</body>
+
+</html>

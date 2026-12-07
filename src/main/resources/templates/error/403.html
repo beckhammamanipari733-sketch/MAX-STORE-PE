@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Acceso denegado | MAX-STORE PE</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/error.css}">
+
+</head>
+
+<body>
+
+<main class="error-container">
+
+    <div class="error-card">
+
+        <div class="error-brand">
+            MAX-STORE <span>PE</span>
+        </div>
+
+        <div class="error-icon error-danger">
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="m12 2 9 4v6c0 5-9 10-9 10
+                         S3 17 3 12V6l9-4z"/>
+
+                <path d="M12 8v5"/>
+
+                <path d="M12 16h.01"/>
+
+            </svg>
+
+        </div>
+
+        <div class="error-code text-danger">
+            403
+        </div>
+
+        <h1>Acceso denegado</h1>
+
+        <p class="error-description">
+
+            No tienes los permisos necesarios
+            para acceder a esta sección del sistema.
+
+        </p>
+
+        <p class="error-help">
+
+            Si necesitas acceder a este módulo,
+            comunícate con el administrador.
+
+        </p>
+
+        <a th:href="@{/}" class="btn-home">
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="m3 10 9-7 9 7"/>
+
+                <path d="M5 9v12h14V9"/>
+
+                <path d="M9 21v-8h6v8"/>
+
+            </svg>
+
+            Volver al inicio
+
+        </a>
+
+    </div>
+
+    <footer class="error-footer">
+
+        &copy; 2026 MAX-STORE PE
+
+        <span>Sistema de gestión comercial</span>
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>

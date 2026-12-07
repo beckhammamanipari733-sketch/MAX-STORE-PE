@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(${titulo})}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside th:replace="~{fragments/sidebar :: sidebar}">
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         aria-hidden="true">
+    </div>
+
+    <div class="app-main">
+
+        <header th:replace="~{fragments/navbar :: navbar}">
+        </header>
+
+        <main class="page-content">
+
+            <!-- ENCABEZADO -->
+
+            <section class="page-header">
+
+                <div>
+
+                    <h1>Gestión de categorías</h1>
+
+                    <p>
+                        Organiza y administra las categorías
+                        de los productos del negocio.
+                    </p>
+
+                </div>
+
+                <a th:href="@{/categorias/nuevo}"
+                   class="btn btn-primary">
+
+                    + Nueva categoría
+
+                </a>
+
+            </section>
+
+            <!-- MENSAJES -->
+
+            <div class="alert alert-success"
+                 role="status"
+                 th:if="${mensajeExito}"
+                 th:text="${mensajeExito}">
+            </div>
+
+            <div class="alert alert-danger"
+                 role="alert"
+                 th:if="${mensajeError}"
+                 th:text="${mensajeError}">
+            </div>
+
+            <!-- INDICADORES -->
+
+            <section class="stats-grid category-stats">
+
+                <!-- TOTAL DE CATEGORIAS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon stat-blue">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path d="m12 3 9 5-9 5-9-5z"/>
+
+                                <path d="m3 12 9 5 9-5"/>
+
+                                <path d="m3 16 9 5 9-5"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <span class="stat-label">
+                        Total de categorías
+                    </span>
+
+                    <strong class="stat-value"
+                            th:text="${totalCategorias}">
+                        0
+                    </strong>
+
+                </article>
+
+                <!-- CATEGORIAS ACTIVAS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon stat-green">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="12" cy="12" r="9"/>
+
+                                <path d="m8 12 3 3 5-6"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <span class="stat-label">
+                        Categorías activas
+                    </span>
+
+                    <strong class="stat-value"
+                            th:text="${categoriasActivas}">
+                        0
+                    </strong>
+
+                </article>
+
+                <!-- CATEGORIAS INACTIVAS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon stat-red">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="12" cy="12" r="9"/>
+
+                                <path d="m9 9 6 6M15 9l-6 6"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <span class="stat-label">
+                        Categorías inactivas
+                    </span>
+
+                    <strong class="stat-value"
+                            th:text="${categoriasInactivas}">
+                        0
+                    </strong>
+
+                </article>
+
+            </section>
+
+            <!-- LISTADO -->
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <h2>Categorías registradas</h2>
+
+                    <span class="badge badge-info"
+                          th:text="${totalCategorias + ' registros'}">
+                        0 registros
+                    </span>
+
+                </div>
+
+                <div class="card-body">
+
+                    <!-- BUSCADOR Y FILTRO -->
+
+                    <div class="category-filters">
+
+                        <div class="form-group">
+
+                            <label for="buscarCategoria"
+                                   class="form-label">
+
+                                Buscar categoría
+
+                            </label>
+
+                            <input type="search"
+                                   id="buscarCategoria"
+                                   class="form-control"
+                                   placeholder="Nombre o descripción">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="filtroEstado"
+                                   class="form-label">
+
+                                Estado
+
+                            </label>
+
+                            <select id="filtroEstado"
+                                    class="form-select">
+
+                                <option value="todos">
+                                    Todos los estados
+                                </option>
+
+                                <option value="activo">
+                                    Activas
+                                </option>
+
+                                <option value="inactivo">
+                                    Inactivas
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TABLA -->
+
+                    <div class="table-responsive"
+                         th:unless="${#lists.isEmpty(categorias)}">
+
+                        <table class="table"
+                               id="tablaCategorias">
+
+                            <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+
+                            </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            <tr th:each="categoria : ${categorias}"
+                                class="category-row"
+                                th:attr="data-estado=${categoria.activo
+                                    ? 'activo' : 'inactivo'}">
+
+                                <td th:text="${categoria.idCategoria}">
+                                    1
+                                </td>
+
+                                <td>
+
+                                    <strong
+                                            th:text="${categoria.nombre}">
+                                        Categoría
+                                    </strong>
+
+                                </td>
+
+                                <td class="category-description"
+                                    th:text="${categoria.descripcion
+                                        != null
+                                        ? categoria.descripcion
+                                        : 'Sin descripción'}">
+
+                                    Descripción
+
+                                </td>
+
+                                <td>
+
+                                    <span class="badge badge-success"
+                                          th:if="${categoria.activo}">
+
+                                        Activa
+
+                                    </span>
+
+                                    <span class="badge badge-danger"
+                                          th:unless="${categoria.activo}">
+
+                                        Inactiva
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <!-- EDITAR -->
+
+                                        <a class="btn btn-secondary btn-sm"
+                                           th:href="@{/categorias/editar/{id}(id=${categoria.idCategoria})}">
+
+                                            Editar
+
+                                        </a>
+
+                                        <!-- DESACTIVAR -->
+
+                                        <form method="post"
+                                              class="confirm-form"
+                                              th:if="${categoria.activo}"
+                                              th:action="@{/categorias/desactivar/{id}(id=${categoria.idCategoria})}"
+                                              th:attr="data-nombre=${categoria.nombre}"
+                                              data-accion="desactivar">
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm">
+
+                                                Desactivar
+
+                                            </button>
+
+                                        </form>
+
+                                        <!-- ACTIVAR -->
+
+                                        <form method="post"
+                                              class="confirm-form"
+                                              th:unless="${categoria.activo}"
+                                              th:action="@{/categorias/activar/{id}(id=${categoria.idCategoria})}"
+                                              th:attr="data-nombre=${categoria.nombre}"
+                                              data-accion="activar">
+
+                                            <button type="submit"
+                                                    class="btn btn-success btn-sm">
+
+                                                Activar
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- SIN REGISTROS -->
+
+                    <div class="empty-state"
+                         th:if="${#lists.isEmpty(categorias)}">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path d="m12 3 9 5-9 5-9-5z"/>
+
+                            <path d="m3 12 9 5 9-5"/>
+
+                            <path d="m3 16 9 5 9-5"/>
+
+                        </svg>
+
+                        <h3>No hay categorías registradas</h3>
+
+                        <p>
+                            Registra tu primera categoría
+                            para comenzar.
+                        </p>
+
+                        <a th:href="@{/categorias/nuevo}"
+                           class="btn btn-primary">
+
+                            Crear categoría
+
+                        </a>
+
+                    </div>
+
+                    <!-- SIN RESULTADOS DE BUSQUEDA -->
+
+                    <div class="empty-state"
+                         id="sinResultados"
+                         hidden>
+
+                        <h3>No se encontraron resultados</h3>
+
+                        <p>
+                            Intenta cambiar el texto de búsqueda
+                            o el estado seleccionado.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer th:replace="~{fragments/footer :: footer}">
+        </footer>
+
+    </div>
+
+</div>
+
+<script th:src="@{/js/categorias.js}" defer></script>
+
+</body>
+
+</html>

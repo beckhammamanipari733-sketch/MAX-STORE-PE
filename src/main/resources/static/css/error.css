@@ -1,0 +1,300 @@
+
+/* =========================================
+   MAX-STORE PE
+   PAGINAS DE ERROR
+   ========================================= */
+
+:root {
+
+    --background: #101010;
+    --surface: #1d1d1f;
+    --border: #363638;
+
+    --primary: #ff7518;
+    --accent: #ffb45c;
+
+    --text: #f8fafc;
+    --muted: #a6a6ad;
+
+    --danger: #f87171;
+    --warning: #fbbf24;
+}
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background:
+            radial-gradient(
+                    ellipse at top,
+                    #1d1d1f 0%,
+                    #101010 65%
+            );
+
+    color: var(--text);
+}
+
+.error-container {
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+
+    padding: 24px;
+}
+
+.error-card {
+
+    width: 100%;
+    max-width: 500px;
+
+    padding: 42px 35px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow:
+            0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.error-brand {
+
+    margin-bottom: 30px;
+
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.error-brand span {
+
+    color: var(--accent);
+}
+
+.error-icon {
+
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+}
+
+.error-icon svg {
+
+    width: 43px;
+    height: 43px;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.error-danger {
+
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--danger);
+}
+
+.error-info {
+
+    background: rgba(255, 117, 24, 0.12);
+    color: var(--accent);
+}
+
+.error-warning {
+
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--warning);
+}
+
+.error-code {
+
+    font-size: 80px;
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    margin-bottom: 15px;
+}
+
+.text-danger {
+
+    color: var(--danger);
+}
+
+.text-info {
+
+    color: var(--accent);
+}
+
+.text-warning {
+
+    color: var(--warning);
+}
+
+.error-card h1 {
+
+    font-size: 26px;
+    font-weight: 700;
+
+    margin-bottom: 16px;
+}
+
+.error-description {
+
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+}
+
+.error-help {
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    margin-bottom: 28px;
+}
+
+.btn-home {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 45px;
+
+    padding: 12px 22px;
+
+    background: var(--primary);
+    color: white;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+            background 0.2s ease,
+            transform 0.2s ease;
+}
+
+.btn-home svg {
+
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.btn-home:hover {
+
+    background: #e85d0b;
+
+    transform: translateY(-2px);
+}
+
+.btn-home:focus-visible {
+
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.error-footer {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    gap: 5px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    text-align: center;
+}
+
+.error-footer span {
+
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .error-card {
+
+        padding: 30px 22px;
+    }
+
+    .error-code {
+
+        font-size: 65px;
+    }
+
+    .error-card h1 {
+
+        font-size: 22px;
+    }
+
+    .error-description {
+
+        font-size: 14px;
+    }
+
+    .btn-home {
+
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+
+        transition: none !important;
+    }
+}

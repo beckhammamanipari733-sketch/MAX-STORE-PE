@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(${titulo})}"></head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+
+        <header th:replace="~{fragments/navbar :: navbar}"></header>
+
+        <main class="page-content">
+
+            <div class="page-header">
+
+                <div>
+                    <h1 th:text="${modoEdicion ? 'Editar producto' : 'Nuevo producto'}">
+                        Nuevo producto
+                    </h1>
+
+                    <p th:text="${modoEdicion
+                        ? 'Actualiza la información comercial del producto.'
+                        : 'Registra un nuevo producto en el sistema.'}">
+                    </p>
+                </div>
+
+                <a th:href="@{/productos}" class="btn btn-secondary">
+                    ← Volver al listado
+                </a>
+
+            </div>
+
+            <div class="alert alert-danger"
+                 th:if="${mensajeError != null}"
+                 th:text="${mensajeError}"
+                 role="alert">
+            </div>
+
+            <div class="product-form-layout">
+
+                <section class="card">
+
+                    <div class="card-header">
+                        <h2>Datos del producto</h2>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form id="productoForm"
+                              method="post" enctype="multipart/form-data"
+                              th:object="${producto}"
+                              th:action="${modoEdicion}
+                                ? @{/productos/actualizar/{id}(id=${idProducto})}
+                                : @{/productos/guardar}">
+
+                            <!-- INFORMACION GENERAL -->
+
+                            <div class="product-section-heading">
+                                <span class="section-number">01</span>
+
+                                <div>
+                                    <h3>Información general</h3>
+                                    <p>Identificación y clasificación del producto.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="codigo" class="form-label">
+                                        Código del producto
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           id="codigo"
+                                           th:field="*{codigo}"
+                                           class="form-control"
+                                           placeholder="PROD-001"
+                                           maxlength="50"
+                                           required
+                                           autofocus>
+
+                                    <div class="field-counter">
+                                        <span>Debe ser único.</span>
+                                        <span id="contadorCodigo">0/50</span>
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="idCategoria" class="form-label">
+                                        Categoría
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <select id="idCategoria"
+                                            th:field="*{idCategoria}"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="">
+                                            Seleccionar categoría
+                                        </option>
+
+                                        <option th:each="categoria : ${categorias}"
+                                                th:value="${categoria.idCategoria}"
+                                                th:text="${categoria.nombre}">
+                                        </option>
+
+                                    </select>
+
+                                    <small class="form-help">
+                                        Solo se muestran categorías activas.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="nombre" class="form-label">
+                                    Nombre del producto
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input type="text"
+                                       id="nombre"
+                                       th:field="*{nombre}"
+                                       class="form-control"
+                                       maxlength="150"
+                                       placeholder="Ejemplo: Polo de algodón"
+                                       required>
+
+                                <div class="field-counter">
+                                    <span>Nombre comercial del producto.</span>
+                                    <span id="contadorNombre">0/150</span>
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="descripcion" class="form-label">
+                                    Descripción
+                                </label>
+
+                                <textarea id="descripcion"
+                                          th:field="*{descripcion}"
+                                          class="form-control"
+                                          rows="4"
+                                          maxlength="2000"
+                                          placeholder="Características, materiales, presentación...">
+                                </textarea>
+
+                                <div class="field-counter">
+                                    <span>Campo opcional.</span>
+                                    <span id="contadorDescripcion">0/2000</span>
+                                </div>
+
+                            </div>
+
+                            <!-- INFORMACION COMERCIAL -->
+
+                            <div class="product-section-heading">
+
+                                <span class="section-number">02</span>
+
+                                <div>
+                                    <h3>Información comercial</h3>
+                                    <p>Precios de compra y venta en soles.</p>
+                                </div>
+
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="precioCompra" class="form-label">
+                                        Precio de compra
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <div class="money-input">
+
+                                        <span>S/</span>
+
+                                        <input type="number"
+                                               id="precioCompra"
+                                               th:field="*{precioCompra}"
+                                               class="form-control"
+                                               min="0"
+                                               max="99999999.99"
+                                               step="0.01"
+                                               placeholder="0.00"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="precioVenta" class="form-label">
+                                        Precio de venta
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <div class="money-input">
+
+                                        <span>S/</span>
+
+                                        <input type="number"
+                                               id="precioVenta"
+                                               th:field="*{precioVenta}"
+                                               class="form-control"
+                                               min="0"
+                                               max="99999999.99"
+                                               step="0.01"
+                                               placeholder="0.00"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <h3>Precios mayoristas (por unidad)</h3>
+                            <p class="form-help">Opcionales. Se aplica el menor precio habilitado al alcanzar la cantidad.</p>
+                            <div class="form-grid"><div class="form-group"><label class="form-label">Desde 6 unidades (S/ por unidad)</label><input class="form-control" type="number" min="0" step="0.01" th:field="*{precioMediaDocena}"/></div><div class="form-group"><label class="form-label">Desde 12 unidades (S/ por unidad)</label><input class="form-control" type="number" min="0" step="0.01" th:field="*{precioDocena}"/></div><div class="form-group"><label class="form-label">Por caja (S/ por unidad)</label><input class="form-control" type="number" min="0" step="0.01" th:field="*{precioCaja}"/></div><div class="form-group"><label class="form-label">Unidades por caja</label><input class="form-control" type="number" min="2" step="1" th:field="*{unidadesCaja}"/></div></div>
+                            <div class="profit-preview">
+
+                                <div class="profit-item">
+
+                                    <small>Ganancia bruta unitaria</small>
+
+                                    <strong id="gananciaUnitaria">
+                                        S/ 0.00
+                                    </strong>
+
+                                </div>
+
+                                <div class="profit-item">
+
+                                    <small>Margen bruto</small>
+
+                                    <strong id="margenGanancia">
+                                        0.00%
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div id="alertaPrecio"
+                                 class="alert alert-warning"
+                                 role="status"
+                                 hidden>
+
+                                El precio de venta es inferior al precio
+                                de compra. Esta operación generaría
+                                una pérdida bruta por unidad.
+
+                            </div>
+
+                            <!-- INVENTARIO -->
+
+                            <div class="product-section-heading">
+
+                                <span class="section-number">03</span>
+
+                                <div>
+                                    <h3>Control de inventario</h3>
+                                    <p>Configuración de existencias y alertas.</p>
+                                </div>
+
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="stockActual" class="form-label"
+                                           th:text="${modoEdicion
+                                               ? 'Stock actual'
+                                               : 'Stock inicial'}">
+                                        Stock inicial
+                                    </label>
+
+                                    <input type="number"
+                                           id="stockActual"
+                                           class="form-control"
+                                           th:value="${stockActual}"
+                                           readonly>
+
+                                    <small class="form-help">
+                                        Se modifica mediante movimientos
+                                        de inventario.
+                                    </small>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="stockMinimo" class="form-label">
+                                        Stock mínimo
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input type="number"
+                                           id="stockMinimo"
+                                           th:field="*{stockMinimo}"
+                                           class="form-control"
+                                           min="0"
+                                           max="2147483647"
+                                           step="1"
+                                           required>
+
+                                    <small class="form-help">
+                                        Genera alertas cuando las existencias
+                                        alcanzan este límite.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <!-- IMAGEN -->
+
+                            <div class="product-section-heading">
+
+                                <span class="section-number">04</span>
+
+                                <div>
+                                    <h3>Imagen del producto</h3>
+                                    <p>Presentación visual para el catálogo.</p>
+                                </div>
+
+                            </div>
+
+                            <div class="image-placeholder">
+<img id="vistaImagen" th:src="${imagenActual != null} ? @{/imagenes/productos/{nombre}(nombre=${imagenActual})} : null" th:hidden="${imagenActual == null}" alt="Fotografía del producto" style="max-width:100%;max-height:240px;object-fit:contain">
+<label for="archivoImagen">Fotografía opcional: selecciona, arrastra o pega con Ctrl + V</label>
+<input class="form-control" type="file" id="archivoImagen" name="archivoImagen" accept="image/*,.webp,.avif,.bmp,.gif">
+<label th:if="${imagenActual != null}"><input type="checkbox" name="eliminarImagen" value="true" id="eliminarImagen"> Retirar fotografía actual</label>
+<p id="imagenEstado" role="status">Formatos compatibles con tu navegador; se convierten a JPEG.</p>
+</div>
+
+                            <div class="product-form-actions">
+
+                                <a th:href="@{/productos}"
+                                   class="btn btn-secondary">
+                                    Cancelar
+                                </a>
+
+                                <button type="submit"
+                                        id="guardarProducto"
+                                        class="btn btn-primary"
+                                        th:text="${modoEdicion
+                                            ? 'Guardar cambios'
+                                            : 'Registrar producto'}">
+
+                                    Registrar producto
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+                <!-- PANEL DE AYUDA -->
+
+                <aside class="card product-help">
+
+                    <div class="card-header">
+                        <h3>Información importante</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="product-help-item">
+                            <span class="help-number">1</span>
+
+                            <div>
+                                <strong>Código único</strong>
+                                <p>
+                                    Cada producto debe tener un código
+                                    diferente para facilitar su identificación.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="product-help-item">
+                            <span class="help-number">2</span>
+
+                            <div>
+                                <strong>Categoría activa</strong>
+                                <p>
+                                    Selecciona una categoría habilitada
+                                    en el sistema.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="product-help-item">
+                            <span class="help-number">3</span>
+
+                            <div>
+                                <strong>Control de precios</strong>
+                                <p>
+                                    Los precios se registran en soles
+                                    y admiten hasta dos decimales.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="product-help-item">
+                            <span class="help-number">4</span>
+
+                            <div>
+                                <strong>Control de existencias</strong>
+                                <p>
+                                    Las entradas y salidas se registran
+                                    desde el módulo de inventario.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="product-help-item">
+                            <span class="help-number">5</span>
+
+                            <div>
+                                <strong>Estado del producto</strong>
+                                <p>
+                                    Los productos nuevos se registran
+                                    automáticamente como activos.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+    </div>
+
+</div>
+
+<script th:src="@{/js/productos.js}" defer></script>
+
+</body>
+</html>

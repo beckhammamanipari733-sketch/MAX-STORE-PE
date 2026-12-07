@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(titulo)">
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101010">
+
+    <title th:text="${titulo + ' | MAX-STORE PE'}">
+        MAX-STORE PE
+    </title>
+
+    <!-- ESTILOS GENERALES -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/layout.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/components.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/dashboard.css}">
+
+    <!-- ESTILOS DE CATEGORIAS -->
+
+    <link rel="stylesheet"
+          th:if="${modulo == 'categorias'}"
+          th:href="@{/css/categorias.css}">
+
+    <!-- ESTILOS DE PRODUCTOS -->
+
+    <link rel="stylesheet"
+          th:if="${modulo == 'productos'}"
+          th:href="@{/css/productos.css}">
+
+    <!-- JAVASCRIPT GENERAL -->
+
+    <script th:src="@{/js/layout.js}" defer></script>
+
+<link rel="stylesheet" th:href="@{/css/black-orange.css}">
+<link rel="stylesheet" th:href="@{/css/experience.css}"><script th:src="@{/js/experience.js}" defer></script><link rel="stylesheet" th:if="${modulo == 'inteligencia'}" th:href="@{/css/inteligencia.css}"><link rel="stylesheet" th:href="@{/css/pos-pro.css}"></head>
+
+</html>

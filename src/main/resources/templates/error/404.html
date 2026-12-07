@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Página no encontrada | MAX-STORE PE</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/error.css}">
+
+</head>
+
+<body>
+
+<main class="error-container">
+
+    <div class="error-card">
+
+        <div class="error-brand">
+            MAX-STORE <span>PE</span>
+        </div>
+
+        <div class="error-icon error-info">
+
+            <svg viewBox="0 0 24 24">
+
+                <circle cx="10" cy="10" r="7"/>
+
+                <path d="m15 15 6 6"/>
+
+                <path d="m8 8 4 4M12 8l-4 4"/>
+
+            </svg>
+
+        </div>
+
+        <div class="error-code text-info">
+            404
+        </div>
+
+        <h1>Página no encontrada</h1>
+
+        <p class="error-description">
+
+            La página que estás buscando no existe
+            o no está disponible actualmente.
+
+        </p>
+
+        <p class="error-help">
+
+            Verifica la dirección ingresada
+            o regresa al panel principal.
+
+        </p>
+
+        <a th:href="@{/}" class="btn-home">
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="m3 10 9-7 9 7"/>
+
+                <path d="M5 9v12h14V9"/>
+
+                <path d="M9 21v-8h6v8"/>
+
+            </svg>
+
+            Volver al inicio
+
+        </a>
+
+    </div>
+
+    <footer class="error-footer">
+
+        &copy; 2026 MAX-STORE PE
+
+        <span>Sistema de gestión comercial</span>
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>

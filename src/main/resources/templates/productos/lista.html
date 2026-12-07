@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(${titulo})}"></head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+
+        <header th:replace="~{fragments/navbar :: navbar}"></header>
+
+        <main class="page-content">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Gestión de productos</h1>
+                    <p>Consulta y administra los productos del negocio.</p>
+                </div>
+
+                <a th:if="${@permisos.permite('GESTION_PRODUCTOS')}"
+                   th:href="@{/productos/nuevo}"
+                   class="btn btn-primary">
+
+                    + Nuevo producto
+
+                </a>
+
+            </div>
+
+            <!-- MENSAJES -->
+            <a th:if="${@permisos.permite('GESTION_PRODUCTOS')}" th:href="@{/productos/importar}" class="btn btn-secondary">Importar Excel</a>
+
+            <div class="alert alert-success"
+                 th:if="${mensajeExito != null}"
+                 th:text="${mensajeExito}"
+                 role="status">
+            </div>
+
+            <div class="alert alert-danger"
+                 th:if="${mensajeError != null}"
+                 th:text="${mensajeError}"
+                 role="alert">
+            </div>
+
+            <!-- INDICADORES -->
+
+            <section class="stats-grid product-stats">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Total de productos</span>
+                        <div class="stat-icon stat-blue">P</div>
+                    </div>
+
+                    <strong class="stat-value"
+                            th:text="${indicadores['totalProductos']}">
+                        0
+                    </strong>
+
+                    <span class="stat-description">
+                        Productos registrados
+                    </span>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Productos activos</span>
+                        <div class="stat-icon stat-green">✓</div>
+                    </div>
+
+                    <strong class="stat-value"
+                            th:text="${indicadores['productosActivos']}">
+                        0
+                    </strong>
+
+                    <span class="stat-description">
+                        Productos habilitados
+                    </span>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Stock bajo</span>
+                        <div class="stat-icon stat-orange">!</div>
+                    </div>
+
+                    <strong class="stat-value"
+                            th:text="${indicadores['productosStockBajo']}">
+                        0
+                    </strong>
+
+                    <span class="stat-description">
+                        Requieren reposición
+                    </span>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Sin existencias</span>
+                        <div class="stat-icon stat-red">0</div>
+                    </div>
+
+                    <strong class="stat-value"
+                            th:text="${indicadores['productosSinStock']}">
+                        0
+                    </strong>
+
+                    <span class="stat-description">
+                        Productos activos agotados
+                    </span>
+
+                </article>
+
+            </section>
+
+            <!-- LISTADO -->
+
+            <section class="card product-list-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Productos registrados</h2>
+
+                        <small class="text-muted"
+                               th:text="${totalResultados + ' resultados encontrados'}">
+                            0 resultados encontrados
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+
+                    <!-- FILTROS -->
+
+                    <form th:action="@{/productos}"
+                          method="get"
+                          class="product-filters"
+                          id="filtroProductos">
+
+                        <div class="form-group">
+
+                            <label for="busqueda" class="form-label">
+                                Buscar producto
+                            </label>
+
+                            <input type="search"
+                                   id="busqueda"
+                                   name="busqueda"
+                                   class="form-control"
+                                   th:value="${busqueda}"
+                                   maxlength="150"
+                                   placeholder="Código o nombre...">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="filtroCategoria" class="form-label">
+                                Categoría
+                            </label>
+
+                            <select id="filtroCategoria"
+                                    name="idCategoria"
+                                    class="form-select">
+
+                                <option value="">Todas las categorías</option>
+
+                                <option th:each="categoria : ${categorias}"
+                                        th:value="${categoria.idCategoria}"
+                                        th:text="${categoria.nombre}"
+                                        th:selected="${idCategoria == categoria.idCategoria}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="filtroEstado" class="form-label">
+                                Estado
+                            </label>
+
+                            <select id="filtroEstado"
+                                    name="estado"
+                                    class="form-select">
+
+                                <option value="todos"
+                                        th:selected="${estado == 'todos'}">
+                                    Todos
+                                </option>
+
+                                <option value="activo"
+                                        th:selected="${estado == 'activo'}">
+                                    Activos
+                                </option>
+
+                                <option value="inactivo"
+                                        th:selected="${estado == 'inactivo'}">
+                                    Inactivos
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="product-filter-actions">
+
+                            <button type="submit" class="btn btn-primary">
+                                Buscar
+                            </button>
+
+                            <a th:href="@{/productos}"
+                               class="btn btn-secondary">
+                                Limpiar
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                    <!-- TABLA -->
+
+                    <div class="table-responsive"
+                         th:if="${!#lists.isEmpty(productos)}">
+
+                        <table class="table product-table">
+
+                            <thead>
+
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+
+                                <th th:if="${@permisos.permite('GESTION_PRODUCTOS')}">
+                                    Precio compra
+                                </th>
+
+                                <th>Precio venta</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+
+                                <th th:if="${@permisos.permite('GESTION_PRODUCTOS')}">
+                                    Acciones
+                                </th>
+                            </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            <tr th:each="producto : ${productos}">
+
+                                <td>
+
+                                    <div class="product-identity">
+
+                                        <div class="product-thumbnail">
+<img th:if="${producto.imagen != null}" th:src="@{/imagenes/productos/{nombre}(nombre=${producto.imagen})}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+
+                                            <svg th:if="${producto.imagen == null}" viewBox="0 0 24 24"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 stroke-width="1.5"
+                                                 aria-hidden="true">
+
+                                                <path d="m12 3 9 5-9 5-9-5 9-5z"/>
+
+                                                <path d="M3 8v8l9 5 9-5V8"/>
+
+                                                <path d="M12 13v8"/>
+
+                                            </svg>
+
+                                        </div>
+
+                                        <div class="product-identity-text">
+
+                                            <strong th:text="${producto.nombre}">
+                                                Producto
+                                            </strong>
+
+                                            <small th:text="${producto.codigo}">
+                                                PROD-001
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td th:text="${producto.categoria.nombre}">
+                                    Categoría
+                                </td>
+
+                                <td th:if="${@permisos.permite('GESTION_PRODUCTOS')}"
+                                    th:text="${'S/ ' + #numbers.formatDecimal(
+                                        producto.precioCompra, 1, 'COMMA', 2, 'POINT')}">
+                                    S/ 0.00
+                                </td>
+
+                                <td class="product-price"
+                                    th:text="${'S/ ' + #numbers.formatDecimal(
+                                        producto.precioVenta, 1, 'COMMA', 2, 'POINT')}">
+                                    S/ 0.00
+                                </td>
+
+                                <td>
+
+                                    <div class="product-stock">
+
+                                        <strong th:text="${producto.stock + ' und.'}">
+                                            0 und.
+                                        </strong>
+
+                                        <span th:if="${producto.stock == 0}"
+                                              class="badge badge-danger">
+                                            Agotado
+                                        </span>
+
+                                        <span th:if="${producto.stock > 0
+                                            and producto.stock <= producto.stockMinimo}"
+                                              class="badge badge-warning">
+                                            Stock bajo
+                                        </span>
+
+                                        <span th:if="${producto.stock > producto.stockMinimo}"
+                                              class="badge badge-success">
+                                            Disponible
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+
+                                    <span th:if="${producto.activo}"
+                                          class="badge badge-success">
+                                        Activo
+                                    </span>
+
+                                    <span th:unless="${producto.activo}"
+                                          class="badge badge-secondary">
+                                        Inactivo
+                                    </span>
+
+                                </td>
+
+                                <td th:if="${@permisos.permite('GESTION_PRODUCTOS')}">
+
+                                    <div class="product-actions">
+<a th:href="@{/productos/etiquetas/{id}(id=${producto.idProducto})}" class="btn btn-secondary btn-sm">Etiquetas</a>
+
+                                        <a th:href="@{/productos/editar/{id}(id=${producto.idProducto})}"
+                                           class="btn btn-secondary btn-sm">
+
+                                            Editar
+
+                                        </a>
+
+                                        <form th:if="${producto.activo}"
+                                              th:action="@{/productos/desactivar/{id}(id=${producto.idProducto})}"
+                                              method="post"
+                                              class="confirm-product-form"
+                                              th:attr="data-nombre=${producto.nombre},
+                                                       data-accion='desactivar'">
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm">
+
+                                                Desactivar
+
+                                            </button>
+
+                                        </form>
+
+                                        <form th:unless="${producto.activo}"
+                                              th:action="@{/productos/activar/{id}(id=${producto.idProducto})}"
+                                              method="post"
+                                              class="confirm-product-form"
+                                              th:attr="data-nombre=${producto.nombre},
+                                                       data-accion='activar'">
+
+                                            <button type="submit"
+                                                    class="btn btn-success btn-sm">
+
+                                                Activar
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- ESTADO VACIO -->
+
+                    <div class="empty-state"
+                         th:if="${#lists.isEmpty(productos)}">
+
+                        <div class="product-empty-icon">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.5"
+                                 aria-hidden="true">
+
+                                <path d="m12 3 9 5-9 5-9-5 9-5z"/>
+                                <path d="M3 8v8l9 5 9-5V8"/>
+                                <path d="M12 13v8"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>No se encontraron productos</h3>
+
+                        <p>
+                            Registra un producto o modifica los filtros
+                            de búsqueda.
+                        </p>
+
+                        <a th:if="${@permisos.permite('GESTION_PRODUCTOS')}"
+                           th:href="@{/productos/nuevo}"
+                           class="btn btn-primary">
+
+                            + Registrar producto
+
+                        </a>
+
+                    </div>
+
+                    <!-- PAGINACION -->
+
+                    <div class="product-pagination"
+                         th:if="${totalPaginas > 0}">
+
+                        <span class="text-muted"
+                              th:text="${'Página ' + (paginaActual + 1)
+                                  + ' de ' + totalPaginas}">
+                            Página 1 de 1
+                        </span>
+
+                        <nav class="pagination-controls"
+                             aria-label="Paginación de productos">
+
+                            <a th:if="${paginaActual > 0}"
+                               th:href="@{/productos(
+                                    pagina=0,
+                                    busqueda=${busqueda},
+                                    idCategoria=${idCategoria},
+                                    estado=${estado})}"
+                               class="pagination-button">
+                                Primera
+                            </a>
+
+                            <a th:if="${paginaActual > 0}"
+                               th:href="@{/productos(
+                                    pagina=${paginaActual - 1},
+                                    busqueda=${busqueda},
+                                    idCategoria=${idCategoria},
+                                    estado=${estado})}"
+                               class="pagination-button">
+                                ← Anterior
+                            </a>
+
+                            <span class="pagination-button current"
+                                  aria-current="page"
+                                  th:text="${paginaActual + 1}">
+                                1
+                            </span>
+
+                            <a th:if="${paginaActual + 1 < totalPaginas}"
+                               th:href="@{/productos(
+                                    pagina=${paginaActual + 1},
+                                    busqueda=${busqueda},
+                                    idCategoria=${idCategoria},
+                                    estado=${estado})}"
+                               class="pagination-button">
+                                Siguiente →
+                            </a>
+
+                            <a th:if="${paginaActual + 1 < totalPaginas}"
+                               th:href="@{/productos(
+                                    pagina=${totalPaginas - 1},
+                                    busqueda=${busqueda},
+                                    idCategoria=${idCategoria},
+                                    estado=${estado})}"
+                               class="pagination-button">
+                                Última
+                            </a>
+
+                        </nav>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+    </div>
+
+</div>
+
+<script th:src="@{/js/productos.js}" defer></script>
+
+</body>
+</html>

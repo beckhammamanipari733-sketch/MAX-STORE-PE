@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | MAX-STORE PE</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/login.css}">
+<link rel="stylesheet" th:href="@{/css/black-orange.css}">
+<link rel="stylesheet" th:href="@{/css/experience.css}"></head>
+
+<body class="premium-login"><aside class="login-showcase"><div class="store-kicker">MAX-STORE / BUSINESS SUITE</div><h2>Tu negocio.<br><em>Sin límites.</em></h2><p>Ventas, inventario y pedidos en un solo lugar.</p><div class="login-orb" aria-hidden="true"></div><div class="login-tags"><span>01 / VENTAS</span><span>02 / INVENTARIO</span><span>03 / PEDIDOS</span></div></aside>
+
+<main class="login-container">
+
+    <header class="brand">
+
+        <div class="brand-icon">
+            <svg width="38" height="38"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M6 3h12l3 5v13H3V8z"/>
+                <path d="M3 8h18"/>
+                <path d="M9 12a3 3 0 0 0 6 0"/>
+
+            </svg>
+        </div>
+
+        <h1>MAX-STORE <span>PE</span></h1>
+
+        <p>Sistema integral de gestión comercial</p>
+
+    </header>
+
+    <section class="login-card">
+
+        <div class="login-header">
+
+            <h2>Bienvenido</h2>
+
+            <p>Ingresa tus credenciales para continuar</p>
+
+        </div>
+
+        <div class="alert alert-error"
+             role="alert"
+             th:if="${param.error}">
+
+            Usuario o contraseña incorrectos.
+
+        </div>
+
+        <div class="alert alert-success"
+             role="status"
+             th:if="${param.logout}">
+
+            Cerraste sesión correctamente.
+
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="form-group">
+
+                <label for="username">Usuario</label>
+
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Ingresa tu usuario"
+                       autocomplete="username"
+                       maxlength="150"
+                       required
+                       autofocus>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Contraseña</label>
+
+                <div class="password-container">
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Ingresa tu contraseña"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="button"
+                            id="togglePassword"
+                            class="toggle-password"
+                            aria-label="Mostrar contraseña"
+                            aria-pressed="false">
+
+                        <svg width="21" height="21"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M2 12s3.6-7 10-7
+                                     10 7 10 7-3.6 7-10 7
+                                     S2 12 2 12z"/>
+
+                            <circle cx="12" cy="12" r="3"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-login">
+
+                Iniciar sesión
+
+                <span aria-hidden="true">→</span>
+
+            </button>
+
+        </form>
+
+        <div class="security-message">
+
+            <svg width="18" height="18"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6
+                         c0 7 8 11 8 11z"/>
+
+                <path d="m9 12 2 2 4-4"/>
+
+            </svg>
+
+            <span>Acceso seguro al sistema</span>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+
+        <p>© 2026 MAX-STORE PE</p>
+
+        <p>Todos los derechos reservados</p>
+
+    </footer>
+
+</main>
+
+<script th:src="@{/js/login.js}" defer></script>
+
+</body>
+</html>

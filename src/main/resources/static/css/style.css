@@ -1,0 +1,250 @@
+
+:root {
+    --background: #101010;
+    --surface: #1d1d1f;
+    --primary: #ff7518;
+    --accent: #ffb45c;
+    --text: #f8fafc;
+    --muted: #a6a6ad;
+    --border: #363638;
+    --success: #22c55e;
+    --danger: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+}
+
+/* Barra superior */
+
+.navbar {
+    min-height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 20px 40px;
+
+    background: var(--surface);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand h1 {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.brand h1 span {
+    color: var(--accent);
+}
+
+.brand p {
+    margin-top: 5px;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Informacion del usuario */
+
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.user-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.user-info strong {
+    font-size: 15px;
+}
+
+/* Boton cerrar sesion */
+
+.btn-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 18px;
+
+    background: rgba(239, 68, 68, 0.10);
+    color: #fca5a5;
+
+    border: 1px solid rgba(239, 68, 68, 0.30);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-logout:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.btn-logout:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Contenido principal */
+
+.main-content {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 600px;
+
+    padding: 50px 30px;
+
+    text-align: center;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.20);
+}
+
+.welcome-icon {
+    width: 90px;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 25px;
+
+    background: rgba(34, 197, 94, 0.10);
+    color: var(--success);
+
+    border-radius: 24px;
+}
+
+.welcome-card h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.welcome-card h2 span {
+    color: var(--accent);
+}
+
+.welcome-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* Estado del sistema */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 28px;
+    padding: 9px 15px;
+
+    background: rgba(34, 197, 94, 0.10);
+    color: #86efac;
+
+    border: 1px solid rgba(34, 197, 94, 0.20);
+    border-radius: 20px;
+
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    background: var(--success);
+
+    border-radius: 50%;
+}
+
+/* Pie de pagina */
+
+.footer {
+    padding: 22px;
+
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 12px;
+
+    border-top: 1px solid var(--border);
+}
+
+/* Adaptacion a celulares */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 20px;
+    }
+
+    .user-section {
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .welcome-card {
+        padding: 35px 20px;
+    }
+
+    .welcome-card h2 {
+        font-size: 25px;
+    }
+
+    .brand h1 {
+        font-size: 22px;
+    }
+}

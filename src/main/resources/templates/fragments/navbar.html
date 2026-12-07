@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<header th:fragment="navbar"
+        class="topbar">
+
+    <div class="topbar-left">
+
+        <button type="button"
+                class="icon-button"
+                id="sidebarToggle"
+                aria-label="Abrir o cerrar menú"
+                aria-controls="sidebar"
+                aria-expanded="true">
+
+            <svg width="24" height="24"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round">
+
+                <path d="M4 6h16"/>
+                <path d="M4 12h16"/>
+                <path d="M4 18h16"/>
+
+            </svg>
+
+        </button>
+
+        <div class="page-heading">
+
+            <strong th:text="${titulo}">
+                Panel de control
+            </strong>
+
+            <small>MAX-STORE PE</small>
+
+        </div>
+
+    </div>
+
+    <div class="topbar-right">
+
+        <!-- Fecha actual -->
+
+        <div class="current-date"
+             id="currentDate">
+
+        </div>
+
+        <!-- Notificaciones -->
+
+        <a th:if="${@permisos.permite('PEDIDOS')}" class="btn btn-secondary" th:href="@{/pedidos}" title="Pedidos pendientes">Pedidos <span class="badge badge-warning" th:text="${@negocio.pendientes()}">0</span></a>
+
+        <!-- Usuario autenticado -->
+
+        <div class="profile">
+
+            <div class="profile-avatar"
+                 th:text="${#strings.toUpperCase(
+                    #strings.substring(username, 0, 1)
+                 )}">
+
+                A
+
+            </div>
+
+            <div class="profile-info">
+
+                <strong th:text="${username}">
+                    admin
+                </strong>
+
+                <small th:text="${rol}">
+                    ADMINISTRADOR
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+</body>
+
+</html>
